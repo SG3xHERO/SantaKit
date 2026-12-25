@@ -289,6 +289,16 @@ namespace SantaKit
             }
         }
 
+        [HarmonyPatch(typeof(DisconnectedPanel), "Show")]
+        static class LostHost
+        {
+            static bool Prefix()
+            {
+                Session.Dropped();
+                return false;
+            }
+        }
+
         [HarmonyPatch(typeof(SantaCharacterController), "PollKeys")]
         static class Keys
         {
@@ -346,7 +356,7 @@ namespace SantaKit
                 if (Dev.Active)
                 {
                     Cursor.lockState = CursorLockMode.None;
-                    Cursor.visible = true;
+                    Cursor.visible = !Dev.MouseHidden;
                     AudioListener.volume = 0;
                     return false;
                 }

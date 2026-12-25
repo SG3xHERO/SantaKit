@@ -10,13 +10,11 @@ namespace SantaKit
         static readonly string[] pages = { "play", "mods", "outfit", "settings" }, labels = { "Play", "Mods", "My Santa", "Settings" };
         static int page, settingsTab, playTab, hostTab;
         static float pickScroll;
-        static bool open, firstMenu = true;
+        static bool open;
         static float slide, modScroll, infoScroll, setScroll, listScroll, mapScroll, modeScroll, playerScroll;
         static int matchTab;
         static string category = "All", code = "";
         static ModInfo picked;
-        static readonly List<Canvas> hidden = new List<Canvas>();
-        static bool uiOff;
         public static bool Open { get { return open; } }
 
         /// <summary>How far the outfit camera has swung round, 0 to 1.</summary>
@@ -65,7 +63,7 @@ namespace SantaKit
 
         public static void Toggle()
         {
-            if (Ui.Listening || Chat.Open) return;
+            if (Ui.Listening || Chat.Open || Session.InMainMenu) return;
             if (open) Close();
             else
             {
@@ -76,10 +74,18 @@ namespace SantaKit
 
         internal static void Tick()
         {
-            if (Session.InMainMenu && firstMenu && Camera.allCamerasCount > 0)
+            if (Session.InMainMenu)
             {
-                firstMenu = false;
-                if (Kit.OpenAtStart.On && !Dev.Active) Show("play");
+                // Outside a match this is the only menu, however you got here.
+                if (!open && Camera.allCamerasCount > 0)
+                {
+                    playTab = 0;
+                    Show("play");
+                    slide = 1;
+                }
+                // Playing locks the mouse, and nothing in the game's main menu lets it go again.
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
             }
             if (!Session.InMainMenu && !Session.InMatch) open = false;
             if (Kit.MenuKey.KeyCode != KeyCode.None && Input.GetKeyDown(Kit.MenuKey.KeyCode) && !Ui.Listening && !Chat.Open
@@ -92,42 +98,15 @@ namespace SantaKit
                 MirrorYaw += Input.GetAxisRaw("Mouse X") * 6;
             if (Session.InMainMenu)
             {
-                bool cover = open || Blocking;
-                if (cover && !uiOff)
-                {
-                    uiOff = true;
-                    hidden.Clear();
-                    foreach (var c in UnityEngine.Object.FindObjectsOfType<Canvas>())
-                        if (c.isRootCanvas && c.enabled)
-                        {
-                            c.enabled = false;
-                            hidden.Add(c);
-                        }
-                }
-                else if (!cover && uiOff)
-                {
-                    uiOff = false;
-                    foreach (var c in hidden)
-                        if (c) c.enabled = true;
-                    hidden.Clear();
-                }
+                // The game's own menu stays hidden, also the parts that it makes a little later.
+                foreach (var c in UnityEngine.Object.FindObjectsOfType<Canvas>())
+                    if (c.isRootCanvas && c.enabled) c.enabled = false;
                 var e = UnityEngine.EventSystems.EventSystem.current;
-                if (cover && e)
-                {
-                    e.enabled = false;
-                    events = e;
-                }
-                else if (!cover && events)
-                {
-                    events.enabled = true;
-                    events = null;
-                }
+                if (e) e.enabled = false;
             }
-            else uiOff = false;
             if (page == 0 && playTab == 1 && open && Session.InMainMenu) Servers.Tick();
         }
 
-        static UnityEngine.EventSystems.EventSystem events;
         static bool Blocking { get { return Session.Busy || Session.Asking != null || Session.Problem != "" || Session.Status != ""; } }
 
         internal static void Draw()
@@ -138,12 +117,7 @@ namespace SantaKit
                 Message();
                 return;
             }
-            if (!open)
-            {
-                if (Session.InMainMenu && Ui.Button(new Rect(Ui.U, Ui.U, Ui.U * 12, Ui.U * 2.4f), "Back to SantaKit", Ui.Accent, 1.05f))
-                    Show("play");
-                return;
-            }
+            if (!open) return;
             float u = Ui.U, w = Screen.width, h = Screen.height;
             bool mirror = page == 2 && Session.InMatch;
             var old = GUI.color;
@@ -202,11 +176,7 @@ namespace SantaKit
                     Session.Leave();
                 }
             }
-            else
-            {
-                if (Side(ref x, by, "Quit", false)) Application.Quit();
-                if (Side(ref x, by, "Original menu", false)) Close();
-            }
+            else if (Side(ref x, by, "Quit", false)) Application.Quit();
             x = (w - W) / 2;
             if (!mirror) Ui.Text(new Rect(x, by, W, u * 2.1f), "SantaKit " + Kit.Version, .75f, Ui.Faint, TextAnchor.MiddleRight);
             var a = new Rect(x, u * 7.2f + (1 - slide) * u * 1.5f, W, h - u * 11.8f);
@@ -308,7 +278,7 @@ namespace SantaKit
             }
             if (Session.Problem != "")
             {
-                Ui.Big(t, "That didn't work", 1.6f, Color.white);
+                Ui.Big(t, Session.Problem.StartsWith("The host left") ? "Match over" : "That didn't work", 1.6f, Color.white);
                 Ui.Text(new Rect(t.x, t.y + u * 2.6f, t.width, u * 5), Session.Problem, 1, new Color(1, 1, 1, .85f), TextAnchor.UpperLeft, true);
                 if (Ui.Button(new Rect(r.xMax - u * 11, r.yMax - u * 3.6f, u * 9, u * 2.4f), "OK", Ui.Accent))
                     Session.Problem = "";
@@ -817,7 +787,6 @@ namespace SantaKit
             else if (settingsTab == 4)
             {
                 l.Add(Link.Region);
-                l.Add(Kit.OpenAtStart);
                 l.Add(Kit.HotReload);
             }
             if (settingsTab == 2)

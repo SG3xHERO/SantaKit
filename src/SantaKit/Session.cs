@@ -137,6 +137,7 @@ namespace SantaKit
             Net.Reset();
             if (InMainMenu)
             {
+                leaving = false;
                 Hosting = Modded = Offline = false;
                 Code = "";
                 Maps.Want("");
@@ -394,8 +395,30 @@ namespace SantaKit
             }
         }
 
+        static bool leaving;
+
+        /// <summary>The host left or the connection broke. The game has its own window for that; this goes to the menu and says so there.</summary>
+        internal static void Dropped()
+        {
+            if (leaving) return;
+            leaving = true;
+            Run(ToMenu());
+            Problem = "The host left, or the connection was lost.";
+        }
+
+        static IEnumerator ToMenu()
+        {
+            // The network is already closing. Closing it a second time is an error.
+            for (float t = Time.realtimeSinceStartup; BoltNetwork.isRunning && Time.realtimeSinceStartup - t < 4;) yield return null;
+            yield return new WaitForSecondsRealtime(.3f);
+            if (InMainMenu) yield break;
+            if (BoltNetwork.isRunning) Leave();
+            else UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+        }
+
         public static void Leave()
         {
+            leaving = true;
             var g = UnityEngine.Object.FindObjectOfType<GameplaySceneManager>();
             if (g) g.DisconnectAndExitToMainMenu();
         }

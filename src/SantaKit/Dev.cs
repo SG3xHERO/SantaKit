@@ -234,6 +234,9 @@ namespace SantaKit
                 case "map": return Maps.Current != null ? Maps.Current.Id : "original";
                 case "alive": return Santa.Living().Count.ToString();
                 case "update": return Updates.Ready ?? "none";
+                case "screen": return Session.InMatch ? "match" : !Session.InMainMenu ? "loading" : Menu.Open && OldMenu() == 0 ? "menu" : "old-menu";
+                case "mouse": return Cursor.visible && Cursor.lockState == CursorLockMode.None ? "free" : "locked";
+                case "problem": return Session.Problem == "" ? "none" : "shown";
                 case "song": return Music.Current != null ? Music.Current.Id : "original";
                 case "songs": return Music.All.FindAll(s => s.clip != null && Array.IndexOf(AudioLibrary.Instance.CombatMusic, s.clip) >= 0).Count.ToString();
                 case "mode": return Modes.Current != null ? Modes.Current.Id : "original";
@@ -244,6 +247,17 @@ namespace SantaKit
                 case "sky": return Sky.Current != null ? "custom" : "original";
             }
             throw new Exception("I can check: weapon, other-weapon, other-emote, map, mode, round, points, team, health, alive, sky");
+        }
+
+        /// <summary>Tests leave the mouse alone. This hides it in a match, the way playing does.</summary>
+        internal static bool MouseHidden;
+
+        static int OldMenu()
+        {
+            int n = 0;
+            foreach (var c in UnityEngine.Object.FindObjectsOfType<Canvas>())
+                if (c.isRootCanvas && c.enabled) n++;
+            return n;
         }
 
         // Returns how long to wait before the next step.
@@ -376,6 +390,17 @@ namespace SantaKit
                 case "menu":
                     Menu.Show(p.Length > 1 ? p[1] : "play");
                     return .4f;
+                case "leave":
+                    Menu.Close();
+                    Session.Leave();
+                    return .1f;
+                case "host":
+                    MouseHidden = false;
+                    Session.Host(p.Length > 1 ? p[1] : "");
+                    return .1f;
+                case "hide-mouse":
+                    MouseHidden = true;
+                    return .1f;
                 case "close":
                     Menu.Close();
                     return .2f;

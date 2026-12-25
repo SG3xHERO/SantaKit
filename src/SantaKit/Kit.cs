@@ -24,7 +24,7 @@ namespace SantaKit
         public static ManualLogSource Log { get; private set; }
         public static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
         public static ModSettings Settings { get; private set; }
-        public static Setting EmoteKey, MenuKey, OpenAtStart, HotReload;
+        public static Setting EmoteKey, MenuKey, HotReload;
 
         /// <summary>BepInEx/SantaKit: settings, downloads and the list of mods that are on.</summary>
         public static string Dir { get { return Path.Combine(Paths.BepInExRootPath, "SantaKit"); } }
@@ -63,7 +63,6 @@ namespace SantaKit
             Settings = new ModSettings("santakit");
             MenuKey = Settings.Hotkey("menukey", "Menu", KeyCode.F1);
             EmoteKey = Settings.Hotkey("emotekey", "Emote wheel (hold)", KeyCode.B);
-            OpenAtStart = Settings.Toggle("openatstart", "Open this menu when the game starts", true);
             HotReload = Settings.Toggle("hotreload", "Reload mods when their files change", false,
                 "For people who make mods. Works offline and in matches you host alone");
             Display.Init();

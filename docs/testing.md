@@ -21,7 +21,7 @@ Separate them with `;`. Times are in seconds.
 | `wait 2` | |
 | `shot name` | take a picture |
 | `log` | note where everybody is, their health and weapon |
-| `expect weapon candy-cannon` | fail if it is something else. Also `map id`, `alive 2` (how many Santas), `mode`, `round running`, `points`, `team`, `health`, `sky`, `other-weapon`, `other-emote`, `song`, `songs` (how many mods brought), `update` (a newer SantaKit, or `none`) |
+| `expect weapon candy-cannon` | fail if it is something else. Also `map id`, `alive 2` (how many Santas), `mode`, `round running`, `points`, `team`, `health`, `sky`, `other-weapon`, `other-emote`, `song`, `songs` (how many mods brought), `screen` (`match`, `menu`, `old-menu` or `loading`), `mouse` (`free` or `locked`), `problem`, `update` (a newer SantaKit, or `none`) |
 | `give id` | hold a weapon or ride |
 | `dummy 8` | practice Santa 8 metres ahead |
 | `attack 1`, `walk 1`, `run 1`, `jump`, `trick` | hold that key for so long. Add `and` to go on with the next step at once: `run 2 and` |
@@ -31,6 +31,8 @@ Separate them with `;`. Times are in seconds.
 | `wear id`, `emote id` | |
 | `set mod key value` | change one of a mod's settings, or one of `santakit` itself |
 | `disable mod`, `enable mod` | |
+| `leave`, `host map` | leave the match, and start one from the menu |
+| `hide-mouse` | hide the mouse, as playing does, to see that it comes back |
 | `menu page`, `close` | play, find, host, hostmods, mods, outfit, graphics, controls, sound; in a match also modes, players |
 | `quality 0`, `bloom 1`, `window 0` | graphics |
 | `song id` | play a song. Without an id, a random one |
