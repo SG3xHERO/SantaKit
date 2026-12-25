@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SantaKit mod",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "version",
+    "category"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "description": "The same as the folder's name",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
+    },
+    "name": {
+      "type": "string",
+      "description": "What players see",
+      "maxLength": 40
+    },
+    "version": {
+      "type": "string",
+      "description": "For example 1.0.0",
+      "maxLength": 16
+    },
+    "author": {
+      "type": "string",
+      "description": "You"
+    },
+    "description": {
+      "type": "string",
+      "description": "One or two sentences"
+    },
+    "category": {
+      "enum": [
+        "Weapons",
+        "Rides",
+        "Maps",
+        "Modes",
+        "Cosmetics",
+        "Gameplay",
+        "Visuals",
+        "Music",
+        "Utility",
+        "Libraries"
+      ]
+    },
+    "entry": {
+      "type": "string",
+      "description": "The .dll built from src/. Leave out for mods without code",
+      "pattern": "^[^/\\\\]+\\.dll$"
+    },
+    "clientOnly": {
+      "type": "boolean",
+      "description": "True when the mod changes nothing for other players"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids of mods this one needs"
+    },
+    "kit": {
+      "type": "integer",
+      "description": "SantaKit API version it was made for. Currently 2"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "jolly-dances",
+  "name": "Jolly Dances",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Cosmetics",
+  "description": "Eight dances with their own music. Hold B to choose one.",
+  "entry": "JollyDances.dll"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "santakit-songs",
+  "name": "SantaKit Songs",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Music",
+  "description": "Three more songs for the menu and the match: Black Ice, Naughty List and Sleigh Bass. The game's own stay in, too.",
+  "clientOnly": true,
+  "kit": 2
+}

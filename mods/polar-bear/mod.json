@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "polar-bear",
+  "name": "Polar Bear",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Rides",
+  "description": "Slow on the ground, but it leaps over trees.",
+  "entry": "PolarBear.dll"
+}

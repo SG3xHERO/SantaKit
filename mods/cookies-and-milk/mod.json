@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "cookies-and-milk",
+  "name": "Cookies and Milk",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Gameplay",
+  "description": "Somebody left out snacks for you. Walk over them to get 40 health back.",
+  "entry": "CookiesAndMilk.dll",
+  "kit": 2
+}

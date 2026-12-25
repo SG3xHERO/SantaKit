@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "jingle-thunder-gun",
+  "name": "Jingle Thunder Gun",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Weapons",
+  "description": "Blows everyone in front of you off the map at a million miles an hour.",
+  "entry": "JingleThunderGun.dll"
+}

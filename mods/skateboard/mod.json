@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "skateboard",
+  "name": "Skateboard",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Rides",
+  "description": "Ollie with SPACE, then RIGHT CLICK in the air for a backflip. Hold S, A or D for other tricks. Landing one doubles your ram damage. Not landing it hurts.",
+  "entry": "Skateboard.dll"
+}

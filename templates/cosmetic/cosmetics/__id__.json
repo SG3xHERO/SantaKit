@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../schemas/cosmetic.schema.json",
+  "slot": "hat",
+  "id": "__id__",
+  "name": "__name__",
+  // For hats, 0, 0, 0 is the top of the hat's brim.
+  "model": {
+    "parts": [
+      { "shape": "cylinder", "at": [0, 0.1, 0], "size": [1.6, 0.1, 1.6], "color": "black" },
+      { "shape": "cylinder", "at": [0, 0.6, 0], "size": [1.0, 1.0, 1.0], "color": "black" },
+      { "shape": "cylinder", "at": [0, 0.3, 0], "size": [1.05, 0.2, 1.05], "color": "red" }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "santas-wardrobe",
+  "name": "Santa's Wardrobe",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Cosmetics",
+  "description": "Suits, beards, hats, faces, backpacks and trails. Dress up on the Outfit page.",
+  "entry": "SantasWardrobe.dll"
+}

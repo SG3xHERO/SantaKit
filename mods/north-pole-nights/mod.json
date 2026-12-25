@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "north-pole-nights",
+  "name": "North Pole Nights",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Visuals",
+  "description": "Turns the original map into a clear night with stars, northern lights, snowfall and fairy lights in the trees.",
+  "entry": "NorthPoleNights.dll",
+  "clientOnly": true
+}

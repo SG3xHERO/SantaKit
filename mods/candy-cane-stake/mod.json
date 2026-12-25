@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "candy-cane-stake",
+  "name": "Candy Cane Stake",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Weapons",
+  "description": "A candy cane, sharpened. Pointy end goes in the other Santa. Made without code."
+}

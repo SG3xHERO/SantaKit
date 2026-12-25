@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "frozen-lake",
+  "name": "Frozen Lake",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Maps",
+  "description": "A small, quick arena on the ice, with an island in the middle. Made without code."
+}

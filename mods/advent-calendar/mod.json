@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "advent-calendar",
+  "name": "Advent Calendar",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Modes",
+  "description": "Every knockout opens the next door, with the next weapon behind it. The last door is empty: finish with your bare mittens.",
+  "entry": "AdventCalendar.dll",
+  "kit": 2
+}

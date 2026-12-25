@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "better-presents",
+  "name": "Better Presents",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Gameplay",
+  "description": "More presents, spread out over the map, with better odds of something special. You decide how many.",
+  "entry": "BetterPresents.dll"
+}

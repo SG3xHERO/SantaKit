@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SantaKit rules",
+  "description": "The game's own numbers. Leave out what should stay the same.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "health": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Health at the start. The game has 100"
+    },
+    "moveSpeed": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 40,
+      "description": "Walking speed, in metres a second. The game has 12"
+    },
+    "jump": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60,
+      "description": "Speed of a jump. The game has 18"
+    },
+    "sprint": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "How many times faster running is. The game has 2"
+    },
+    "stamina": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Stamina when rested. The game has 100"
+    },
+    "staminaDrain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 500,
+      "description": "Stamina used by each second of running. The game has 40"
+    },
+    "staminaRegen": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 500,
+      "description": "Stamina back each second. The game has 15"
+    },
+    "punchDamage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Damage of the mittens. The game has 34"
+    },
+    "punchDelay": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5,
+      "description": "Seconds between punches. The game has 0.8"
+    },
+    "swordDamage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Damage of the sword. The game has 60"
+    },
+    "swordDelay": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5,
+      "description": "Seconds between swings. The game has 1"
+    },
+    "swordMoveSpeed": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 3,
+      "description": "Walking speed with a sword. 1 is normal. The game has 0.75"
+    },
+    "crossbowDelay": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5,
+      "description": "Seconds between shots. The game has 1.5"
+    },
+    "crossbowMoveSpeed": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 3,
+      "description": "Walking speed with a crossbow. 1 is normal. The game has 0.6"
+    },
+    "reindeerDamage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Damage of the antlers. The game has 90"
+    },
+    "reindeerMoveSpeed": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5,
+      "description": "Speed on a reindeer. 1 is walking"
+    },
+    "reindeerSprint": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "How many times faster a charging reindeer is. The game has 2.7"
+    },
+    "reindeerStaminaDrain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 500,
+      "description": "Stamina used by each second of charging. The game has 30"
+    },
+    "crossbowDamage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Damage of a bolt. The game has 25"
+    },
+    "crossbowSpeed": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 600,
+      "description": "Speed of a bolt. The game has 500"
+    },
+    "crossbowAmmo": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 999,
+      "description": "Bolts in a crossbow from a present. The game has 15"
+    },
+    "gravity": {
+      "type": "number",
+      "minimum": -120,
+      "maximum": -5,
+      "description": "Pull downwards, less than 0. The game has -39.82"
+    },
+    "presentSeconds": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 120,
+      "description": "Seconds between presents. The game has 20"
+    }
+  }
+}

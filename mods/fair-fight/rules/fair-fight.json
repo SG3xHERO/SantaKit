@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/rules.schema.json",
+
+  // Running: a bit further, and rested sooner. It was 40 and 15.
+  "staminaDrain": 32,
+  "staminaRegen": 22,
+
+  // Mittens: three hits, as before, only quicker. It was 34 every 0.8 seconds.
+  "punchDamage": 34,
+  "punchDelay": 0.65,
+
+  // Sword: two hits, as before. You are not so slow with it. It was 60, every second, at 0.75 speed.
+  "swordDamage": 55,
+  "swordDelay": 0.8,
+  "swordMoveSpeed": 0.88,
+
+  // Crossbow: it took four hits and six seconds. Now it is two good shots, and fewer of them.
+  "crossbowDamage": 50,
+  "crossbowDelay": 1.3,
+  "crossbowMoveSpeed": 0.75,
+  "crossbowAmmo": 10,
+
+  // Reindeer: no more knocking people out with a single touch when they have a scratch. It was 90.
+  "reindeerDamage": 65,
+  "reindeerStaminaDrain": 26
+}

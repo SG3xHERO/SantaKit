@@ -1,0 +1,573 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SantaKit weapon or ride",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "name",
+    "model"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "melee",
+        "gun",
+        "projectile",
+        "ride"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "description": "Leave out to use mod-id/file-name"
+    },
+    "name": {
+      "type": "string",
+      "description": "What players see"
+    },
+    "hint": {
+      "type": "string",
+      "description": "Shown when picked up"
+    },
+    "rarity": {
+      "enum": [
+        "common",
+        "rare",
+        "epic",
+        "legendary"
+      ]
+    },
+    "delay": {
+      "type": "number",
+      "description": "Seconds between attacks"
+    },
+    "moveSpeed": {
+      "type": "number",
+      "description": "1 is normal walking speed"
+    },
+    "ammo": {
+      "type": "integer",
+      "description": "Shots before it is gone. 0 never runs out",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "drops": {
+      "type": "boolean",
+      "description": "False keeps it out of presents"
+    },
+    "model": {
+      "type": "object",
+      "description": "Built from simple parts, or read from an .obj file. +z points forward.",
+      "additionalProperties": false,
+      "properties": {
+        "scale": {
+          "type": "number",
+          "description": "Make everything bigger or smaller"
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Move everything"
+        },
+        "turn": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Turn everything, in degrees"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "shape": {
+                "enum": [
+                  "box",
+                  "ball",
+                  "cylinder",
+                  "capsule"
+                ]
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Middle of the part"
+              },
+              "size": {
+                "description": "[x, y, z], or one number",
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "turn": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Degrees around x, y and z"
+              },
+              "color": {
+                "type": "string",
+                "description": "\"#rrggbb\" or a name",
+                "anyOf": [
+                  {
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  {
+                    "enum": [
+                      "red",
+                      "white",
+                      "green",
+                      "gold",
+                      "brown",
+                      "ginger",
+                      "black",
+                      "grey",
+                      "gray",
+                      "skin",
+                      "ice",
+                      "pink",
+                      "blue",
+                      "purple",
+                      "orange",
+                      "snow",
+                      "cyan"
+                    ]
+                  }
+                ]
+              },
+              "glow": {
+                "type": "boolean",
+                "description": "Shines, and is see-through"
+              }
+            }
+          }
+        },
+        "obj": {
+          "type": "string",
+          "description": "Path of an .obj in the mod's folder"
+        }
+      }
+    },
+    "damage": {
+      "type": "integer",
+      "description": "Santas have 100 health"
+    },
+    "reach": {
+      "type": "number",
+      "description": "melee: how far"
+    },
+    "angle": {
+      "type": "number",
+      "description": "melee: degrees to each side"
+    },
+    "push": {
+      "type": "number",
+      "description": "melee"
+    },
+    "lift": {
+      "type": "number",
+      "description": "melee"
+    },
+    "windUp": {
+      "type": "number",
+      "description": "melee: seconds before it hits"
+    },
+    "swingPitch": {
+      "type": "number",
+      "description": "melee: sound, higher is faster"
+    },
+    "range": {
+      "type": "number",
+      "description": "gun"
+    },
+    "spread": {
+      "type": "number",
+      "description": "gun: 0 is perfectly straight"
+    },
+    "recoil": {
+      "type": "number",
+      "description": "gun, projectile"
+    },
+    "tracer": {
+      "type": "string",
+      "description": "gun. \"#rrggbb\" or a colour name",
+      "anyOf": [
+        {
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        {
+          "enum": [
+            "red",
+            "white",
+            "green",
+            "gold",
+            "brown",
+            "ginger",
+            "black",
+            "grey",
+            "gray",
+            "skin",
+            "ice",
+            "pink",
+            "blue",
+            "purple",
+            "orange",
+            "snow",
+            "cyan"
+          ]
+        }
+      ]
+    },
+    "pellets": {
+      "type": "integer",
+      "description": "gun: shots at once, like a shotgun",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "sound": {
+      "type": "string",
+      "description": "shot, pop, boom, wind, sparkle, land, or the path of a 16-bit .wav"
+    },
+    "shot": {
+      "type": "object",
+      "description": "projectile: what flies",
+      "additionalProperties": false,
+      "properties": {
+        "scale": {
+          "type": "number",
+          "description": "Make everything bigger or smaller"
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Move everything"
+        },
+        "turn": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Turn everything, in degrees"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "shape": {
+                "enum": [
+                  "box",
+                  "ball",
+                  "cylinder",
+                  "capsule"
+                ]
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Middle of the part"
+              },
+              "size": {
+                "description": "[x, y, z], or one number",
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "turn": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Degrees around x, y and z"
+              },
+              "color": {
+                "type": "string",
+                "description": "\"#rrggbb\" or a name",
+                "anyOf": [
+                  {
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  {
+                    "enum": [
+                      "red",
+                      "white",
+                      "green",
+                      "gold",
+                      "brown",
+                      "ginger",
+                      "black",
+                      "grey",
+                      "gray",
+                      "skin",
+                      "ice",
+                      "pink",
+                      "blue",
+                      "purple",
+                      "orange",
+                      "snow",
+                      "cyan"
+                    ]
+                  }
+                ]
+              },
+              "glow": {
+                "type": "boolean",
+                "description": "Shines, and is see-through"
+              }
+            }
+          }
+        },
+        "obj": {
+          "type": "string",
+          "description": "Path of an .obj in the mod's folder"
+        }
+      }
+    },
+    "speed": {
+      "type": "number",
+      "description": "projectile"
+    },
+    "gravity": {
+      "type": "number",
+      "description": "projectile: 0 flies straight"
+    },
+    "upward": {
+      "type": "number",
+      "description": "projectile: extra speed upward"
+    },
+    "life": {
+      "type": "number",
+      "description": "projectile: seconds"
+    },
+    "hitSize": {
+      "type": "number",
+      "description": "projectile"
+    },
+    "blastRadius": {
+      "type": "number",
+      "description": "projectile: 0 does not explode"
+    },
+    "blastDamage": {
+      "type": "integer",
+      "description": "projectile"
+    },
+    "blastPush": {
+      "type": "number",
+      "description": "projectile"
+    },
+    "kick": {
+      "type": "number",
+      "description": "projectile: pushes the shooter back"
+    },
+    "bounces": {
+      "type": "boolean",
+      "description": "projectile"
+    },
+    "trail": {
+      "type": "string",
+      "description": "projectile. \"#rrggbb\" or a colour name",
+      "anyOf": [
+        {
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        {
+          "enum": [
+            "red",
+            "white",
+            "green",
+            "gold",
+            "brown",
+            "ginger",
+            "black",
+            "grey",
+            "gray",
+            "skin",
+            "ice",
+            "pink",
+            "blue",
+            "purple",
+            "orange",
+            "snow",
+            "cyan"
+          ]
+        }
+      ]
+    },
+    "spin": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "projectile: degrees a second"
+    },
+    "seatHeight": {
+      "type": "number",
+      "description": "ride"
+    },
+    "jumpSpeed": {
+      "type": "number",
+      "description": "ride: the game's own jump is about 14"
+    },
+    "ramDamage": {
+      "type": "number",
+      "description": "ride"
+    },
+    "ramSpeed": {
+      "type": "number",
+      "description": "ride: slower than this does no damage"
+    },
+    "ramReach": {
+      "type": "number",
+      "description": "ride"
+    },
+    "rolls": {
+      "type": "boolean",
+      "description": "ride: moves like something on wheels. Keeps its speed, slows on the way up, takes off from ramps"
+    },
+    "tilts": {
+      "type": "boolean",
+      "description": "ride: leans with the slope it stands on. True if left out"
+    },
+    "pose": {
+      "type": "object",
+      "description": "ride: where the rider sits. Metres from the middle of the ride on the ground",
+      "additionalProperties": false,
+      "properties": {
+        "seat": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Under the body"
+        },
+        "bodyTurn": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Degrees"
+        },
+        "headTurn": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Degrees"
+        },
+        "handLeft": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Middle of the hand"
+        },
+        "handRight": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Middle of the hand"
+        },
+        "footLeft": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Under the foot"
+        },
+        "footRight": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Under the foot"
+        },
+        "footLeftTurn": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Degrees"
+        },
+        "footRightTurn": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Degrees"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "naughty-vs-nice",
+  "name": "Naughty vs Nice",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Modes",
+  "description": "Two teams, red and green. No hitting your own side. The first team to 30 knockouts wins.",
+  "entry": "NaughtyVsNice.dll",
+  "kit": 2
+}

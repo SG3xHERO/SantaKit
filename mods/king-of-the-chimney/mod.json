@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "king-of-the-chimney",
+  "name": "King of the Chimney",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Modes",
+  "description": "Stand in the ring by yourself to score. It moves every 40 seconds. The first to 60 points wins.",
+  "entry": "KingOfTheChimney.dll",
+  "kit": 2
+}

@@ -1,0 +1,106 @@
+# Pushing a tag like v1.0.0 builds, signs and publishes the release.
+# The SantaKit app, the Studio and the website update themselves from it. See docs/releasing.md.
+name: release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      SIGN_PFX: ${{ secrets.SIGN_PFX }}
+      SIGN_PFX_PASSWORD: ${{ secrets.SIGN_PFX_PASSWORD }}
+      AZURE_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the version
+        run: |
+          $version = [regex]::Match((Get-Content src/SantaKit/Kit.cs -Raw), 'Version = "([^"]+)"').Groups[1].Value
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "The tag is $env:GITHUB_REF_NAME but Kit.cs says $version" }
+          if (!(Select-String -Path CHANGELOG.md -SimpleMatch "## $version" -Quiet)) { throw "CHANGELOG.md has nothing about $version" }
+
+      - name: Get the reference files
+        env:
+          REFS_URL: ${{ secrets.REFS_URL }}
+          REFS_TOKEN: ${{ secrets.REFS_TOKEN }}
+        run: ./tools/get-refs.ps1
+
+      - name: Test and compile
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/santa.ps1 test
+          if ($LASTEXITCODE) { exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/santa.ps1 build
+          if ($LASTEXITCODE) { exit 1 }
+          "SANTAKIT_BUILT=1" >> $env:GITHUB_ENV
+          $files = @("$PWD\build\SantaKit.dll") + (Get-ChildItem mods/*/*.dll).FullName
+          "FILES=$($files -join ',')" >> $env:GITHUB_ENV
+
+      # The mods and SantaKit.dll are signed before they go into the zip, the app after.
+      - name: Sign the mods (certificate file)
+        if: env.SIGN_PFX != ''
+        run: ./tools/sign.ps1 ($env:FILES -split ',')
+      - name: Sign the mods (Azure)
+        if: env.SIGN_PFX == '' && env.AZURE_ACCOUNT != ''
+        uses: azure/artifact-signing-action@v2
+        with:
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.AZURE_SIGNING_PROFILE }}
+          files: ${{ env.FILES }}
+
+      - name: Pack
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/santa.ps1 release
+          exit $LASTEXITCODE
+
+      - name: Sign the app (certificate file)
+        if: env.SIGN_PFX != ''
+        run: ./tools/sign.ps1 "$PWD\dist\SantaKit-Setup.exe"
+      - name: Sign the app (Azure)
+        if: env.SIGN_PFX == '' && env.AZURE_ACCOUNT != ''
+        uses: azure/artifact-signing-action@v2
+        with:
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.AZURE_SIGNING_PROFILE }}
+          files: ${{ github.workspace }}\dist\SantaKit-Setup.exe
+
+      - name: Check the signatures and write the checksums
+        run: |
+          $files = @("$PWD\dist\SantaKit-Setup.exe") + ($env:FILES -split ',')
+          if ($env:SIGN_PFX -or $env:AZURE_ACCOUNT) {
+            foreach ($file in $files) {
+              $signature = Get-AuthenticodeSignature $file
+              if ($signature.Status -ne 'Valid') { throw "$file : $($signature.StatusMessage)" }
+            }
+          }
+          else { Write-Output "::warning::Not signed. Windows warns people who download it. See docs/releasing.md." }
+          Get-ChildItem dist -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content build/SHA256SUMS.txt
+          Move-Item build/SHA256SUMS.txt dist
+
+      # Proof, that anyone can check, that these files were built here from this source.
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $log = Get-Content CHANGELOG.md -Raw
+          $news = [regex]::Match($log, "(?ms)^## $([regex]::Escape($version))\r?\n(.*?)(?=^## |\z)").Groups[1].Value.Trim()
+          "Download **SantaKit-Setup.exe** and run it. It finds the game and does the rest. Already have the app? It updates itself.`n`n$news" | Set-Content build/notes.md
+          gh release create $env:GITHUB_REF_NAME (Get-ChildItem dist -File).FullName --title "SantaKit $version" --notes-file build/notes.md --verify-tag
+          exit $LASTEXITCODE

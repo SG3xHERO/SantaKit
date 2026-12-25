@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../schemas/music.schema.json",
+  "name": "__name__",
+  "file": "music/__id__.wav", // replace this file with your song, an .ogg or a 16-bit .wav
+  "for": "both"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "studio-export",
+  "name": "Studio export",
+  "version": "1.0.0",
+  "category": "Utility",
+  "description": "Writes the models and dances of the C# mods as JSON, so the Studio can offer them as examples. Only needed when a C# mod gets a new model.",
+  "entry": "StudioExport.dll"
+}

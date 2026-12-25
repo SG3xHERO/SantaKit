@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../schemas/map.schema.json",
+  "id": "toy-factory",
+  "name": "Toy Factory",
+  "description": "Belts, blocks and two holes in the floor. Mind the gap.",
+  "killHeight": -14,
+  "sky": {"preset": "night", "ambient": "#8f86a0", "fogAmount": 0.002, "snow": false, "aurora": false},
+  "objects": [
+    // The floor, with two holes in it.
+    { "type": "box", "at": [0, -1, -27], "size": [80, 2, 26], "color": "#a9714b", "ground": "wood" },
+    { "type": "box", "at": [0, -1, 27], "size": [80, 2, 26], "color": "#a9714b", "ground": "wood" },
+    { "type": "box", "at": [0, -1, 0], "size": [24, 2, 28], "color": "#a9714b", "ground": "wood" },
+    { "type": "box", "at": [-33, -1, 0], "size": [14, 2, 28], "color": "#a9714b", "ground": "wood" },
+    { "type": "box", "at": [33, -1, 0], "size": [14, 2, 28], "color": "#a9714b", "ground": "wood" },
+
+    // Walls.
+    { "type": "box", "at": [0, 6, 41], "size": [84, 14, 2], "color": "#7d2b2b" },
+    { "type": "box", "at": [0, 6, -41], "size": [84, 14, 2], "color": "#7d2b2b" },
+    { "type": "box", "at": [41, 6, 0], "size": [2, 14, 80], "color": "#7d2b2b" },
+    { "type": "box", "at": [-41, 6, 0], "size": [2, 14, 80], "color": "#7d2b2b" },
+    { "type": "box", "at": [0, 13.4, 41], "size": [84, 0.8, 2.6], "color": "white" },
+    { "type": "box", "at": [0, 13.4, -41], "size": [84, 0.8, 2.6], "color": "white" },
+    { "type": "box", "at": [41, 13.4, 0], "size": [2.6, 0.8, 84], "color": "white" },
+    { "type": "box", "at": [-41, 13.4, 0], "size": [2.6, 0.8, 84], "color": "white" },
+
+    // Red edges say: careful.
+    { "type": "neon", "at": [-19, 0.12, -14.2], "size": [0.25, 0.25, 14], "color": "#ff5a3c", "yaw": 90 },
+    { "type": "neon", "at": [-19, 0.12, 14.2], "size": [0.25, 0.25, 14], "color": "#ff5a3c", "yaw": 90 },
+    { "type": "neon", "at": [-26.2, 0.12, 0], "size": [0.25, 0.25, 28], "color": "#ff5a3c" },
+    { "type": "neon", "at": [-11.8, 0.12, 0], "size": [0.25, 0.25, 28], "color": "#ff5a3c" },
+    { "type": "neon", "at": [19, 0.12, -14.2], "size": [0.25, 0.25, 14], "color": "#ff5a3c", "yaw": 90 },
+    { "type": "neon", "at": [19, 0.12, 14.2], "size": [0.25, 0.25, 14], "color": "#ff5a3c", "yaw": 90 },
+    { "type": "neon", "at": [11.8, 0.12, 0], "size": [0.25, 0.25, 28], "color": "#ff5a3c" },
+    { "type": "neon", "at": [26.2, 0.12, 0], "size": [0.25, 0.25, 28], "color": "#ff5a3c" },
+
+    // Narrow ways across the holes.
+    { "type": "box", "at": [-19, -0.2, 0], "size": [4, 0.5, 28], "color": "#6f7d8c", "ground": "wood" },
+    { "type": "box", "at": [19, -0.2, 0], "size": [4, 0.5, 28], "color": "#6f7d8c", "ground": "wood" },
+
+    // Conveyor belts, with the day's work on them.
+    { "type": "box", "at": [0, 0.7, -24], "size": [44, 1.4, 5], "color": "#6f7d8c" },
+    { "type": "box", "at": [0, 1.45, -24], "size": [43.96, 0.16, 3.96], "color": "#2b2f38" },
+    { "type": "box", "at": [-20, 1.55, -24], "size": [0.35, 0.08, 3.9], "color": "gold", "repeat": {"count": 11, "step": [4, 0, 0]} },
+    { "type": "ramp", "at": [-24.5, 0, -24], "width": 5, "length": 5, "height": 1.4, "yaw": 90, "color": "#6f7d8c" },
+    { "type": "ramp", "at": [24.5, 0, -24], "width": 5, "length": 5, "height": 1.4, "yaw": 270, "color": "#6f7d8c" },
+    { "type": "gift", "at": [-14, 1.55, -24], "size": 2.4, "color": "red", "ribbon": "gold" },
+    { "type": "gift", "at": [-3, 1.55, -24], "size": 1.8, "color": "green", "ribbon": "red" },
+    { "type": "gift", "at": [9, 1.55, -24], "size": 2.6, "color": "blue", "ribbon": "white" },
+    { "type": "gift", "at": [17, 1.55, -24], "size": 2, "color": "gold", "ribbon": "red" },
+    { "type": "box", "at": [0, 0.7, 24], "size": [44, 1.4, 5], "color": "#6f7d8c" },
+    { "type": "box", "at": [0, 1.45, 24], "size": [43.96, 0.16, 3.96], "color": "#2b2f38" },
+    { "type": "box", "at": [-20, 1.55, 24], "size": [0.35, 0.08, 3.9], "color": "gold", "repeat": {"count": 11, "step": [4, 0, 0]} },
+    { "type": "ramp", "at": [-24.5, 0, 24], "width": 5, "length": 5, "height": 1.4, "yaw": 90, "color": "#6f7d8c" },
+    { "type": "ramp", "at": [24.5, 0, 24], "width": 5, "length": 5, "height": 1.4, "yaw": 270, "color": "#6f7d8c" },
+    { "type": "gift", "at": [-14, 1.55, 24], "size": 2.4, "color": "red", "ribbon": "gold" },
+    { "type": "gift", "at": [-3, 1.55, 24], "size": 1.8, "color": "green", "ribbon": "red" },
+    { "type": "gift", "at": [9, 1.55, 24], "size": 2.6, "color": "blue", "ribbon": "white" },
+    { "type": "gift", "at": [17, 1.55, 24], "size": 2, "color": "gold", "ribbon": "red" },
+
+    // The packing table in the middle.
+    { "type": "box", "at": [0, 1.5, 0], "size": [14, 3, 14], "color": "#c33a3a" },
+    { "type": "box", "at": [0, 3.1, 0], "size": [14.4, 0.3, 14.4], "color": "white" },
+    { "type": "ramp", "at": [0, 0, 11.5], "width": 6, "length": 9, "height": 3.25, "yaw": 180, "color": "#c33a3a" },
+    { "type": "ramp", "at": [0, 0, -11.5], "width": 6, "length": 9, "height": 3.25, "yaw": 0, "color": "#c33a3a" },
+    { "type": "candycane", "at": [-6, 3.2, -6], "height": 9, "yaw": 45 },
+    { "type": "candycane", "at": [6, 3.2, 6], "height": 9, "yaw": 225 },
+
+    // Toy blocks.
+    { "type": "box", "at": [-32, 2.5, 12], "size": [5, 5, 5], "color": "#2f6fd0" },
+    { "type": "box", "at": [-32, 2.5, 12], "size": [5.1, 2.5, 2.5], "color": "white" },
+    { "type": "box", "at": [-32, 2.5, 12], "size": [2.5, 2.5, 5.1], "color": "white" },
+    { "type": "box", "at": [-32, 2.5, 12], "size": [2.5, 5.1, 2.5], "color": "white" },
+    { "type": "box", "at": [32, 2.5, -12], "size": [5, 5, 5], "color": "#e0a020" },
+    { "type": "box", "at": [32, 2.5, -12], "size": [5.1, 2.5, 2.5], "color": "white" },
+    { "type": "box", "at": [32, 2.5, -12], "size": [2.5, 2.5, 5.1], "color": "white" },
+    { "type": "box", "at": [32, 2.5, -12], "size": [2.5, 5.1, 2.5], "color": "white" },
+    { "type": "box", "at": [-10, 2.0, 34], "size": [4, 4, 4], "color": "#2e9e55" },
+    { "type": "box", "at": [-10, 2.0, 34], "size": [4.08, 2.0, 2.0], "color": "white" },
+    { "type": "box", "at": [-10, 2.0, 34], "size": [2.0, 2.0, 4.08], "color": "white" },
+    { "type": "box", "at": [-10, 2.0, 34], "size": [2.0, 4.08, 2.0], "color": "white" },
+    { "type": "box", "at": [12, 2.0, -34], "size": [4, 4, 4], "color": "#d04a8a" },
+    { "type": "box", "at": [12, 2.0, -34], "size": [4.08, 2.0, 2.0], "color": "white" },
+    { "type": "box", "at": [12, 2.0, -34], "size": [2.0, 2.0, 4.08], "color": "white" },
+    { "type": "box", "at": [12, 2.0, -34], "size": [2.0, 4.08, 2.0], "color": "white" },
+    { "type": "box", "at": [-33, 1.8, -20], "size": [3.6, 3.6, 3.6], "color": "#e0a020" },
+    { "type": "box", "at": [-33, 1.8, -20], "size": [3.672, 1.8, 1.8], "color": "white" },
+    { "type": "box", "at": [-33, 1.8, -20], "size": [1.8, 1.8, 3.672], "color": "white" },
+    { "type": "box", "at": [-33, 1.8, -20], "size": [1.8, 3.672, 1.8], "color": "white" },
+    { "type": "box", "at": [33, 1.8, 20], "size": [3.6, 3.6, 3.6], "color": "#2f6fd0" },
+    { "type": "box", "at": [33, 1.8, 20], "size": [3.672, 1.8, 1.8], "color": "white" },
+    { "type": "box", "at": [33, 1.8, 20], "size": [1.8, 1.8, 3.672], "color": "white" },
+    { "type": "box", "at": [33, 1.8, 20], "size": [1.8, 3.672, 1.8], "color": "white" },
+
+    // A balcony on each side, with a ramp up to it.
+    { "type": "box", "at": [-37, 6.5, 0], "size": [6, 0.6, 56], "color": "#5b3a29", "ground": "wood" },
+    { "type": "ramp", "at": [-37, 0, 34.5], "width": 6, "length": 13, "height": 6.8, "yaw": 180, "color": "#5b3a29", "ground": "wood" },
+    { "type": "box", "at": [-34.4, 3.1, -24], "size": [0.7, 6.2, 0.7], "color": "#6f7d8c", "repeat": {"count": 5, "step": [0, 0, 12]} },
+    { "type": "box", "at": [-34.2, 7.7, 0], "size": [0.3, 0.3, 56], "color": "gold" },
+    { "type": "box", "at": [37, 6.5, 0], "size": [6, 0.6, 56], "color": "#5b3a29", "ground": "wood" },
+    { "type": "ramp", "at": [37, 0, -34.5], "width": 6, "length": 13, "height": 6.8, "yaw": 0, "color": "#5b3a29", "ground": "wood" },
+    { "type": "box", "at": [34.4, 3.1, -24], "size": [0.7, 6.2, 0.7], "color": "#6f7d8c", "repeat": {"count": 5, "step": [0, 0, 12]} },
+    { "type": "box", "at": [34.2, 7.7, 0], "size": [0.3, 0.3, 56], "color": "gold" },
+
+    // Light.
+    { "type": "light", "at": [-24, 11, -22], "color": "#ffd9a0", "range": 44, "strength": 0.45 },
+    { "type": "light", "at": [-24, 11, 22], "color": "#ffd9a0", "range": 44, "strength": 0.45 },
+    { "type": "light", "at": [24, 11, -22], "color": "#ffd9a0", "range": 44, "strength": 0.45 },
+    { "type": "light", "at": [24, 11, 22], "color": "#ffd9a0", "range": 44, "strength": 0.45 },
+    { "type": "neon", "at": [0, 11.5, 39.8], "size": [0.3, 0.3, 30], "color": "#4be07a", "yaw": 90 },
+    { "type": "neon", "at": [0, 11.5, -39.8], "size": [0.3, 0.3, 30], "color": "#ff4a5a", "yaw": 90 }
+  ],
+  "spawns": [[-30, 0, -30], [30, 0, 30], [-30, 0, 31], [30, 0, -31], [0, 0, -31], [0, 0, 31], [-22, 0, -18], [22, 0, 18], [-22, 0, 18], [22, 0, -18], [-8, 0, 16.5], [8, 0, -16.5], [-31, 0, 0], [31, 0, 0], [-18, 0, 34], [18, 0, -34], [37, 6.8, 10], [-37, 6.8, -10], [37, 6.8, -10], [-37, 6.8, 10]],
+  "centrePresent": [0, 3.25, 0],
+  "presents": [[-31, 0, -2], [31, 0, 2], [-37, 6.8, 0], [37, 6.8, 0], [0, 0, 18.5], [0, 0, -18.5], [-28, 0, 30], [28, 0, -30], [28, 0, 30], [-28, 0, -30], [7, 1.55, -24.0], [-7, 1.55, 24.0]]
+}

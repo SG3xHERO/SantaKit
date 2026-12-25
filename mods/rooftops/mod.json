@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "rooftops",
+  "name": "Rooftops",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Maps",
+  "description": "A map: nine roofs with planks between them and a long way down. Made without code."
+}

@@ -1,0 +1,7 @@
+/build/
+/dist/
+/mods/*/*.dll
+/tools/studio-export/*.dll
+.vs/
+.vscode/
+*.user

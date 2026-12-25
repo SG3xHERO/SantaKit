@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd eol=crlf
+*.zip binary
+*.ico binary
+*.png binary
+/tools/install.txt eol=crlf

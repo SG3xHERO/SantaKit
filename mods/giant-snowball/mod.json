@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "giant-snowball",
+  "name": "Giant Snowball",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Rides",
+  "description": "Run on top of it. At a full SHIFT roll it squashes people flat.",
+  "entry": "GiantSnowball.dll"
+}

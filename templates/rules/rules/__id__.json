@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../schemas/rules.schema.json",
+  // Only what you want to change. The schema lists all of them, with what the game has.
+  "gravity": -20,
+  "jump": 22,
+  "punchDamage": 20
+}

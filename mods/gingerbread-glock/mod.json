@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "gingerbread-glock",
+  "name": "Gingerbread Glock",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Weapons",
+  "description": "Small, crunchy and accurate. Made without code."
+}

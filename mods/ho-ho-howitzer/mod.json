@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "ho-ho-howitzer",
+  "name": "Ho Ho Howitzer",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Weapons",
+  "description": "Fires entire shopping mall Santas, which explode.",
+  "entry": "HoHoHowitzer.dll"
+}

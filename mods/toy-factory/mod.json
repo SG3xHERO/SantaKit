@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "toy-factory",
+  "name": "Toy Factory",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Maps",
+  "description": "A map: the workshop on its busiest night, with conveyor belts, toy blocks and two holes in the floor. Made without code."
+}

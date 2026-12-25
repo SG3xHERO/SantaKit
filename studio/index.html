@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SantaKit Studio</title>
+<meta name="description" content="Build weapons, rides, hats, maps and dances for Long Live Santa! in your browser.">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="" width="26" height="26">
+  <button id="start" title="New mod, examples, open">SantaKit <b>Studio</b></button>
+  <div id="tabs"></div>
+  <span class="grow"></span>
+  <span id="status" role="status"></span>
+  <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+  <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+  <button id="save" class="main" title="Ctrl+S">Save</button>
+</header>
+<main>
+  <aside id="left"></aside>
+  <section id="stage">
+    <canvas id="view" tabindex="0" aria-label="3D view"></canvas>
+    <div id="tools"></div>
+    <div id="hint"></div>
+    <div id="time" hidden></div>
+  </section>
+  <aside id="right"></aside>
+</main>
+<dialog id="dialog"></dialog>
+<script src="math.js"></script>
+<script src="view.js"></script>
+<script src="santa.js"></script>
+<script src="files.js"></script>
+<script src="data.js"></script>
+<script src="starts.js"></script>
+<script src="form.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

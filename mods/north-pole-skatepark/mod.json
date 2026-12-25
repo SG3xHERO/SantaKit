@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "north-pole-skatepark",
+  "name": "North Pole Skatepark",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Maps",
+  "description": "A bowl, quarter pipes and ramps under neon lights. Made for the skateboard, good for everything.",
+  "entry": "NorthPoleSkatepark.dll"
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "candy-cane-ak",
+  "name": "Candy Cane AK-47",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Weapons",
+  "description": "Fifty rounds of peppermint. Hold to spray. Made without code."
+}

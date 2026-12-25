@@ -1,0 +1,5 @@
+{
+  "$schema": "../../../schemas/music.schema.json",
+  "name": "Black Ice",
+  "file": "music/black-ice.ogg"
+}

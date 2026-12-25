@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "__id__",
+  "name": "__name__",
+  "version": "0.1.0",
+  "author": "",
+  "category": "Gameplay",
+  "description": "Describe your mod here.",
+  "entry": "__class__.dll"
+}

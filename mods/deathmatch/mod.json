@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "deathmatch",
+  "name": "Deathmatch",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Modes",
+  "description": "Everyone against everyone, and you come back after three seconds. The first to 20 knockouts wins.",
+  "entry": "Deathmatch.dll",
+  "kit": 2
+}

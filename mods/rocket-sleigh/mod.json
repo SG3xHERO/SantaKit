@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "rocket-sleigh",
+  "name": "Rocket Sleigh",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Rides",
+  "description": "Hold SHIFT for the rockets, then ram everybody.",
+  "entry": "RocketSleigh.dll"
+}

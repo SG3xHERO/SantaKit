@@ -1,0 +1,25 @@
+# Every push and pull request: test the Windows app, and compile SantaKit and every mod.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    env:
+      REFS_URL: ${{ secrets.REFS_URL }}
+      REFS_TOKEN: ${{ secrets.REFS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the app
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools/santa.ps1 test
+      - name: Compile SantaKit and the mods
+        run: |
+          # Pull requests from forks do not get the secrets, so there the mods are compiled after the merge.
+          if (!$env:REFS_URL) { Write-Output "::notice::Mods were not compiled: no REFS_URL secret here."; exit 0 }
+          ./tools/get-refs.ps1
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/santa.ps1 build
+          exit $LASTEXITCODE

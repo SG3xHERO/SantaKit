@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../schemas/emote.schema.json",
+  "id": "__id__",
+  "name": "__name__",
+  "bpm": 120,
+  "beats": 2,
+  // Poses on the beat. Everything in between is filled in.
+  "frames": [
+    { "beat": 0, "handLeft": [-1.1, 1.8, 0.4], "handRight": [1.1, 0.4, 0.4], "bodyTurn": [0, 0, 10] },
+    { "beat": 1, "handLeft": [-1.1, 0.4, 0.4], "handRight": [1.1, 1.8, 0.4], "bodyTurn": [0, 0, -10] }
+  ]
+}

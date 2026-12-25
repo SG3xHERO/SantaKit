@@ -1,0 +1,197 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SantaKit cosmetic",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slot",
+    "name"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "slot": {
+      "enum": [
+        "suit",
+        "trim",
+        "hat",
+        "face",
+        "back",
+        "trail"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "description": "Leave out to use mod-id/file-name"
+    },
+    "name": {
+      "type": "string",
+      "description": "What players see"
+    },
+    "color": {
+      "type": "string",
+      "description": "suit, trim, trail. \"#rrggbb\" or a colour name",
+      "anyOf": [
+        {
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        {
+          "enum": [
+            "red",
+            "white",
+            "green",
+            "gold",
+            "brown",
+            "ginger",
+            "black",
+            "grey",
+            "gray",
+            "skin",
+            "ice",
+            "pink",
+            "blue",
+            "purple",
+            "orange",
+            "snow",
+            "cyan"
+          ]
+        }
+      ]
+    },
+    "model": {
+      "type": "object",
+      "description": "Built from simple parts, or read from an .obj file. +z points forward.",
+      "additionalProperties": false,
+      "properties": {
+        "scale": {
+          "type": "number",
+          "description": "Make everything bigger or smaller"
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Move everything"
+        },
+        "turn": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Turn everything, in degrees"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "shape": {
+                "enum": [
+                  "box",
+                  "ball",
+                  "cylinder",
+                  "capsule"
+                ]
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Middle of the part"
+              },
+              "size": {
+                "description": "[x, y, z], or one number",
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "turn": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Degrees around x, y and z"
+              },
+              "color": {
+                "type": "string",
+                "description": "\"#rrggbb\" or a name",
+                "anyOf": [
+                  {
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  {
+                    "enum": [
+                      "red",
+                      "white",
+                      "green",
+                      "gold",
+                      "brown",
+                      "ginger",
+                      "black",
+                      "grey",
+                      "gray",
+                      "skin",
+                      "ice",
+                      "pink",
+                      "blue",
+                      "purple",
+                      "orange",
+                      "snow",
+                      "cyan"
+                    ]
+                  }
+                ]
+              },
+              "glow": {
+                "type": "boolean",
+                "description": "Shines, and is see-through"
+              }
+            }
+          }
+        },
+        "obj": {
+          "type": "string",
+          "description": "Path of an .obj in the mod's folder"
+        }
+      }
+    },
+    "rainbow": {
+      "type": "boolean",
+      "description": "trail"
+    },
+    "size": {
+      "type": "number",
+      "description": "trail"
+    },
+    "rise": {
+      "type": "number",
+      "description": "trail"
+    },
+    "life": {
+      "type": "number",
+      "description": "trail: seconds"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "fair-fight",
+  "name": "Fair Fight",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Gameplay",
+  "description": "A new balance for the original weapons: a crossbow worth picking up, quicker swords, kinder reindeer, and legs that last longer. Made without code.",
+  "kit": 2
+}

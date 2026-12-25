@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "snowballs",
+  "name": "Snowballs",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Gameplay",
+  "description": "No weapon? Right-click with bare mittens to throw snowballs. They sting a little and push a lot.",
+  "entry": "Snowballs.dll",
+  "kit": 2
+}

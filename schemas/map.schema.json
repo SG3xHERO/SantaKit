@@ -1,0 +1,672 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SantaKit map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "objects",
+    "spawns",
+    "presents"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "description": "Leave out to use mod-id/file-name"
+    },
+    "name": {
+      "type": "string",
+      "description": "What players see"
+    },
+    "description": {
+      "type": "string",
+      "description": "One line"
+    },
+    "killHeight": {
+      "type": "number",
+      "description": "Santas below this die"
+    },
+    "sky": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "enum": [
+            "night",
+            "day",
+            "sunset"
+          ]
+        },
+        "top": {
+          "type": "string",
+          "description": "\"#rrggbb\" or a name",
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            {
+              "enum": [
+                "red",
+                "white",
+                "green",
+                "gold",
+                "brown",
+                "ginger",
+                "black",
+                "grey",
+                "gray",
+                "skin",
+                "ice",
+                "pink",
+                "blue",
+                "purple",
+                "orange",
+                "snow",
+                "cyan"
+              ]
+            }
+          ]
+        },
+        "middle": {
+          "type": "string",
+          "description": "\"#rrggbb\" or a name",
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            {
+              "enum": [
+                "red",
+                "white",
+                "green",
+                "gold",
+                "brown",
+                "ginger",
+                "black",
+                "grey",
+                "gray",
+                "skin",
+                "ice",
+                "pink",
+                "blue",
+                "purple",
+                "orange",
+                "snow",
+                "cyan"
+              ]
+            }
+          ]
+        },
+        "horizon": {
+          "type": "string",
+          "description": "\"#rrggbb\" or a name",
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            {
+              "enum": [
+                "red",
+                "white",
+                "green",
+                "gold",
+                "brown",
+                "ginger",
+                "black",
+                "grey",
+                "gray",
+                "skin",
+                "ice",
+                "pink",
+                "blue",
+                "purple",
+                "orange",
+                "snow",
+                "cyan"
+              ]
+            }
+          ]
+        },
+        "below": {
+          "type": "string",
+          "description": "\"#rrggbb\" or a name",
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            {
+              "enum": [
+                "red",
+                "white",
+                "green",
+                "gold",
+                "brown",
+                "ginger",
+                "black",
+                "grey",
+                "gray",
+                "skin",
+                "ice",
+                "pink",
+                "blue",
+                "purple",
+                "orange",
+                "snow",
+                "cyan"
+              ]
+            }
+          ]
+        },
+        "ambient": {
+          "type": "string",
+          "description": "\"#rrggbb\" or a name",
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            {
+              "enum": [
+                "red",
+                "white",
+                "green",
+                "gold",
+                "brown",
+                "ginger",
+                "black",
+                "grey",
+                "gray",
+                "skin",
+                "ice",
+                "pink",
+                "blue",
+                "purple",
+                "orange",
+                "snow",
+                "cyan"
+              ]
+            }
+          ]
+        },
+        "sun": {
+          "type": "string",
+          "description": "\"#rrggbb\" or a name",
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            {
+              "enum": [
+                "red",
+                "white",
+                "green",
+                "gold",
+                "brown",
+                "ginger",
+                "black",
+                "grey",
+                "gray",
+                "skin",
+                "ice",
+                "pink",
+                "blue",
+                "purple",
+                "orange",
+                "snow",
+                "cyan"
+              ]
+            }
+          ]
+        },
+        "fog": {
+          "type": "string",
+          "description": "\"#rrggbb\" or a name",
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            {
+              "enum": [
+                "red",
+                "white",
+                "green",
+                "gold",
+                "brown",
+                "ginger",
+                "black",
+                "grey",
+                "gray",
+                "skin",
+                "ice",
+                "pink",
+                "blue",
+                "purple",
+                "orange",
+                "snow",
+                "cyan"
+              ]
+            }
+          ]
+        },
+        "sunStrength": {
+          "type": "number"
+        },
+        "sunAngle": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "fogAmount": {
+          "type": "number",
+          "description": "Try 0.002 to 0.01"
+        },
+        "stars": {
+          "type": "boolean"
+        },
+        "moon": {
+          "type": "boolean"
+        },
+        "aurora": {
+          "type": "boolean"
+        },
+        "snow": {
+          "type": "boolean"
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "box",
+              "ramp",
+              "cylinder",
+              "ball",
+              "light",
+              "neon",
+              "tree",
+              "candycane",
+              "gift",
+              "obj",
+              "decor"
+            ]
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Position. y is up. Boxes, balls and cylinders are placed by their middle, everything else by its foot"
+          },
+          "size": {
+            "description": "box, neon: [x, y, z]. ball, gift: one number",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "width": {
+            "type": "number",
+            "description": "ramp, cylinder"
+          },
+          "length": {
+            "type": "number",
+            "description": "ramp"
+          },
+          "height": {
+            "type": "number",
+            "description": "ramp, cylinder, tree, candycane"
+          },
+          "yaw": {
+            "type": "number",
+            "description": "Degrees around the up axis"
+          },
+          "turn": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "box, cylinder: degrees around x, y and z"
+          },
+          "color": {
+            "type": "string",
+            "description": "\"#rrggbb\" or a name",
+            "anyOf": [
+              {
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+                "enum": [
+                  "red",
+                  "white",
+                  "green",
+                  "gold",
+                  "brown",
+                  "ginger",
+                  "black",
+                  "grey",
+                  "gray",
+                  "skin",
+                  "ice",
+                  "pink",
+                  "blue",
+                  "purple",
+                  "orange",
+                  "snow",
+                  "cyan"
+                ]
+              }
+            ]
+          },
+          "ribbon": {
+            "type": "string",
+            "description": "gift. \"#rrggbb\" or a colour name",
+            "anyOf": [
+              {
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+                "enum": [
+                  "red",
+                  "white",
+                  "green",
+                  "gold",
+                  "brown",
+                  "ginger",
+                  "black",
+                  "grey",
+                  "gray",
+                  "skin",
+                  "ice",
+                  "pink",
+                  "blue",
+                  "purple",
+                  "orange",
+                  "snow",
+                  "cyan"
+                ]
+              }
+            ]
+          },
+          "ground": {
+            "enum": [
+              "snow",
+              "dirt",
+              "ice",
+              "stone",
+              "wood",
+              "tree"
+            ],
+            "description": "Footstep sound and puffs"
+          },
+          "range": {
+            "type": "number",
+            "description": "light"
+          },
+          "strength": {
+            "type": "number",
+            "description": "light"
+          },
+          "file": {
+            "type": "string",
+            "description": "obj: path in the mod's folder"
+          },
+          "scale": {
+            "type": "number",
+            "description": "obj"
+          },
+          "solid": {
+            "type": "boolean",
+            "description": "obj: can be walked on"
+          },
+          "model": {
+            "type": "object",
+            "description": "Built from simple parts, or read from an .obj file. +z points forward.",
+            "additionalProperties": false,
+            "properties": {
+              "scale": {
+                "type": "number",
+                "description": "Make everything bigger or smaller"
+              },
+              "offset": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Move everything"
+              },
+              "turn": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Turn everything, in degrees"
+              },
+              "parts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "shape": {
+                      "enum": [
+                        "box",
+                        "ball",
+                        "cylinder",
+                        "capsule"
+                      ]
+                    },
+                    "at": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "description": "Middle of the part"
+                    },
+                    "size": {
+                      "description": "[x, y, z], or one number",
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
+                    "turn": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "description": "Degrees around x, y and z"
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "\"#rrggbb\" or a name",
+                      "anyOf": [
+                        {
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        },
+                        {
+                          "enum": [
+                            "red",
+                            "white",
+                            "green",
+                            "gold",
+                            "brown",
+                            "ginger",
+                            "black",
+                            "grey",
+                            "gray",
+                            "skin",
+                            "ice",
+                            "pink",
+                            "blue",
+                            "purple",
+                            "orange",
+                            "snow",
+                            "cyan"
+                          ]
+                        }
+                      ]
+                    },
+                    "glow": {
+                      "type": "boolean",
+                      "description": "Shines, and is see-through"
+                    }
+                  }
+                }
+              },
+              "obj": {
+                "type": "string",
+                "description": "Path of an .obj in the mod's folder"
+              }
+            }
+          },
+          "repeat": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "count"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "description": "How many",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "step": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Move by this every time"
+              },
+              "turnStep": {
+                "type": "number",
+                "description": "Turn by this every time"
+              }
+            }
+          }
+        }
+      }
+    },
+    "spawns": {
+      "type": "array",
+      "description": "Where Santas start. At least 2, better 20",
+      "items": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "circle",
+              "radius"
+            ],
+            "properties": {
+              "circle": {
+                "type": "integer",
+                "description": "How many"
+              },
+              "radius": {
+                "type": "number"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "centrePresent": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "The first present lands here"
+    },
+    "presents": {
+      "type": "array",
+      "description": "Where the others land. At least 3, better 9",
+      "items": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "circle",
+              "radius"
+            ],
+            "properties": {
+              "circle": {
+                "type": "integer",
+                "description": "How many"
+              },
+              "radius": {
+                "type": "number"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

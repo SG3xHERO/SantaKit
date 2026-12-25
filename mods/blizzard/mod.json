@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "blizzard",
+  "name": "Blizzard",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Gameplay",
+  "description": "When everyone has one life, a storm closes in after a while. No more waiting for the last two to find each other.",
+  "entry": "Blizzard.dll",
+  "kit": 2
+}

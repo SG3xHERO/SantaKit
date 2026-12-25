@@ -1,0 +1,14 @@
+SantaKit for Long Live Santa!
+
+1. In Steam, right-click Long Live Santa! and choose Manage > Browse local files.
+2. Close the game if it is running.
+3. Unpack everything in this zip into that folder, next to "Long Live Santa.exe".
+4. Start the game from Steam.
+
+The first start still shows Unity's small settings window. Press Play!. It will not come back.
+
+The easy way is the SantaKit app, which also keeps it up to date:
+https://santakit.projectnetworks.co.uk
+
+To add a mod, put its folder into Mods.
+To play without SantaKit, delete winhttp.dll. Put it back to play with it again.

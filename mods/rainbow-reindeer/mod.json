@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "rainbow-reindeer",
+  "name": "Rainbow Reindeer",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Weapons",
+  "description": "Whoever it hits gets two fabulous seconds of rainbow dancing, and then explodes.",
+  "entry": "RainbowReindeer.dll"
+}

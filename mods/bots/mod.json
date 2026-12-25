@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "bots",
+  "name": "Bots",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Gameplay",
+  "description": "Computer players who fetch presents, fight, ride and dance. Good for playing alone or filling up a small match.",
+  "entry": "Bots.dll"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schemas/map.schema.json",
+  "id": "__id__",
+  "name": "__name__",
+  "description": "One line about the map",
+  "killHeight": -25,
+  "sky": { "preset": "day" },
+  "objects": [
+    // The floor. Its top is at y = 0, because it is 2 high and its middle is at -1.
+    { "type": "box", "at": [0, -1, 0], "size": [80, 2, 80], "color": "snow" },
+    { "type": "ramp", "at": [0, 0, 8], "width": 8, "length": 8, "height": 3, "color": "red" },
+    { "type": "box", "at": [0, 1.5, 20], "size": [8, 3, 8], "color": "white" },
+    { "type": "tree", "at": [-20, 0, -20], "height": 14 },
+    { "type": "gift", "at": [18, 0, -10], "size": 3, "color": "green", "ribbon": "gold" }
+  ],
+  "spawns": [ { "circle": 20, "radius": 32 } ],
+  "centrePresent": [0, 0, 0],
+  "presents": [ { "circle": 9, "radius": 24 } ]
+}

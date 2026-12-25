@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "santas-sack",
+  "name": "Santa's Sack",
+  "version": "1.0.0",
+  "author": "SantaKit",
+  "category": "Weapons",
+  "description": "Swing it to knock everyone over. The balls come out too, and they bounce.",
+  "entry": "SantasSack.dll"
+}
