@@ -111,6 +111,7 @@ namespace SantaKit
         {
             Display.Apply();
             if (!Dev.Active) Invoke("FirstWindow", .6f);
+            StartCoroutine(Updates.Look());
         }
 
         void FirstWindow() { Display.ApplyWindow(); }

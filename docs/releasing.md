@@ -1,16 +1,10 @@
 # Making a release
 
-GitHub builds everything. Players get it by themselves: the app looks at the newest release when it opens and every three hours, and the website looks every 20 minutes.
+GitHub builds everything. Players get it by themselves: the app looks at the newest release when it opens and every three hours, the menu in the game shows an Update button, and the website looks every 20 minutes.
 
-1. Change `Version` in `src/SantaKit/Kit.cs`.
-2. Add a `## 1.1.0` part to `CHANGELOG.md`. It becomes the text of the release.
-3. Push, and wait for the green tick of **check**.
-4. Push the tag:
+**Just push to `main`.** Every push that changes SantaKit, a mod, the app or the Studio becomes a release, and the last number counts up by itself: 1.0.0, 1.0.1, 1.0.2. A mod that changed gets a higher number too. A push that only changes documents makes no release. The text of the release is the list of commits, so write commit messages that players understand.
 
-```powershell
-git tag v1.1.0
-git push origin v1.1.0
-```
+For a bigger step, change `Version` in `src/SantaKit/Kit.cs`, for example to 1.1.0, and add a `## 1.1.0` part to `CHANGELOG.md`. That becomes the text of the release instead.
 
 The **release** workflow tests, compiles, signs and publishes:
 

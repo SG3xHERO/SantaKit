@@ -233,6 +233,7 @@ namespace SantaKit
                 case "other-emote": return Other(me).EmoteId ?? "none";
                 case "map": return Maps.Current != null ? Maps.Current.Id : "original";
                 case "alive": return Santa.Living().Count.ToString();
+                case "update": return Updates.Ready ?? "none";
                 case "song": return Music.Current != null ? Music.Current.Id : "original";
                 case "songs": return Music.All.FindAll(s => s.clip != null && Array.IndexOf(AudioLibrary.Instance.CombatMusic, s.clip) >= 0).Count.ToString();
                 case "mode": return Modes.Current != null ? Modes.Current.Id : "original";

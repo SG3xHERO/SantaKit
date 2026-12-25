@@ -235,6 +235,28 @@ namespace SantaKitApp
             });
         }
 
+        /// <summary>santakit://update, from the button in the game's menu. The game is closing at that moment.</summary>
+        async Task UpdateNow()
+        {
+            Find<RadioButton>("TabHome").IsChecked = true;
+            for (int i = 0; i < 120 && (busy || game != null && game.Running); i++)
+            {
+                if (!busy) Say("Waiting for the game to close");
+                await Task.Delay(500);
+            }
+            await Look();
+            if (offline || busy) return;
+            if (!KitUpdate) { Say("You have the newest version."); return; }
+            if (game.Running) { Say("Close the game first, then press Update."); return; }
+            await Work("Updating to " + latest.Version, async () =>
+            {
+                await UpdateKit();
+                if (Setup.Here && StudioUpdate) await UpdateStudio();
+                if (Setup.Here && AppUpdate) await UpdateApp();
+                return "Updated to " + latest.Version + ". Press Play.";
+            });
+        }
+
         async Task UpdateKit()
         {
             var zip = await Web.Download(latest.Kit.Url, latest.Kit.Sha256, Progress);
@@ -465,6 +487,7 @@ namespace SantaKitApp
         /// <summary>santakit://install/some-mod, from the website. It always asks first, because any page could open it.</summary>
         async void Asked(string arg)
         {
+            if (Regex.IsMatch(arg ?? "", "^santakit:/*update/?$")) { await UpdateNow(); return; }
             var m = Regex.Match(arg ?? "", "^santakit:/*install/([a-z0-9-]{1,60})/?$");
             if (!m.Success) return;
             Find<RadioButton>("TabGet").IsChecked = true;

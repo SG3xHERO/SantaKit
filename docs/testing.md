@@ -21,7 +21,7 @@ Separate them with `;`. Times are in seconds.
 | `wait 2` | |
 | `shot name` | take a picture |
 | `log` | note where everybody is, their health and weapon |
-| `expect weapon candy-cannon` | fail if it is something else. Also `map id`, `alive 2` (how many Santas), `mode`, `round running`, `points`, `team`, `health`, `sky`, `other-weapon`, `other-emote`, `song`, `songs` (how many mods brought) |
+| `expect weapon candy-cannon` | fail if it is something else. Also `map id`, `alive 2` (how many Santas), `mode`, `round running`, `points`, `team`, `health`, `sky`, `other-weapon`, `other-emote`, `song`, `songs` (how many mods brought), `update` (a newer SantaKit, or `none`) |
 | `give id` | hold a weapon or ride |
 | `dummy 8` | practice Santa 8 metres ahead |
 | `attack 1`, `walk 1`, `run 1`, `jump`, `trick` | hold that key for so long. Add `and` to go on with the next step at once: `run 2 and` |

@@ -358,12 +358,17 @@ namespace SantaKit
             float x = a.x + lw + g, w = a.width - lw - g, y = a.y;
             var r = new Rect(x, y, w, u * 10.6f);
             int on = Mods.All.FindAll(m => m.Enabled).Count;
-            string about = "Maps, modes, weapons, rides, bots and outfits. All of them are on until you say otherwise. When you host, you decide what is in the match.";
+            bool update = Updates.Ready != null;
+            string about = update ? "You have " + Kit.Version + ". The game closes, the SantaKit app updates it, and you press Play again. Friends need the same version."
+                : "Maps, modes, weapons, rides, bots and outfits. All of them are on until you say otherwise. When you host, you decide what is in the match.";
             Ui.Fill(r, new Color(.05f, .07f, .13f, .88f), 4);
             Ui.Stripes(new Rect(r.x + u * 1.4f, r.y, w - u * 2.8f, u * .3f));
-            Ui.Big(new Rect(r.x + u * 1.4f, r.y + u * .9f, w, u * 2), on == Mods.All.Count ? on + " mods" : on + " of " + Mods.All.Count + " mods", 1.5f, Color.white);
+            Ui.Big(new Rect(r.x + u * 1.4f, r.y + u * .9f, w, u * 2), update ? "SantaKit " + Updates.Ready + " is out" : on == Mods.All.Count ? on + " mods" : on + " of " + Mods.All.Count + " mods", 1.5f, Color.white);
             Ui.Text(new Rect(r.x + u * 1.4f, r.y + u * 3, w - u * 2.8f, u * 4), about, .92f, new Color(1, 1, 1, .85f), TextAnchor.UpperLeft, true);
-            if (Ui.Button(new Rect(r.x + u * 1.4f, r.yMax - u * 3.2f, u * 11, u * 2.3f), "See them all")) page = 1;
+            if (Ui.Button(new Rect(r.x + u * 1.4f, r.yMax - u * 3.2f, u * 11, u * 2.3f), update ? "Update" : "See them all"))
+            {
+                if (update) Updates.Start(); else page = 1;
+            }
             y = r.yMax + g;
             float left = a.y + H - y;
             if (left < u * 6) return;
